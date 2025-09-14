@@ -1,0 +1,25 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "develop": true,
+      "feature/**": false
+    }
+  },
+  "github": {
+    "enabled": true,
+    "silent": true
+  },
+  "framework": "vite",
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist",
+  "regions": ["fra1"],
+  "publicDirectory": "public",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD ./",
+  "trailingSlash": false,
+  "crons": {
+    "cleanup": "0 0 * * *"
+  }
+}
