@@ -21,6 +21,17 @@ jobs:
       deployments: write
 
     steps:
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v3
+        with:
+          version: latest
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: 'pnpm'
+
       - name: Install Vercel CLI
         run: pnpm add -g vercel@latest
 
