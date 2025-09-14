@@ -1,0 +1,59 @@
+name: Cleanup Preview
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to cleanup'
+        required: true
+        type: choice
+        options:
+          - preview
+
+jobs:
+  cleanup:
+    name: Cleanup Environment
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Install Vercel CLI
+        run: pnpm add -g vercel@latest
+
+      - name: Delete Preview Deployment
+        run: |
+          PR_NUMBER=${{ github.event.pull_request.number }}
+          vercel remove best-loyalty-git-pr-$PR_NUMBER --safe --yes --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Remove Preview Environment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request?.number;
+            if (prNumber) {
+              const deployments = await github.rest.repos.listDeployments({
+                owner,
+                repo,
+                ref: `refs/pull/${prNumber}/merge`
+              });
+              
+              for (const deployment of deployments.data) {
+                await github.rest.repos.createDeploymentStatus({
+                  owner,
+                  repo,
+                  deployment_id: deployment.id,
+                  state: 'inactive'
+                });
+                
+                await github.rest.repos.deleteDeployment({
+                  owner,
+                  repo,
+                  deployment_id: deployment.id
+                });
+              }
+            }
