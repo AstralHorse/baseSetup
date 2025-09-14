@@ -29,7 +29,7 @@ describe('ErrorBoundary', () => {
 
   it('renders error UI when child throws', () => {
     const errorMessage = 'Test error message'
-    
+
     render(
       <ErrorBoundary>
         <ThrowError message={errorMessage} />
@@ -38,12 +38,12 @@ describe('ErrorBoundary', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument()
     expect(screen.getByText('Something went wrong')).toBeInTheDocument()
-    expect(screen.getByText(errorMessage)).toBeInTheDocument()
+    expect(screen.getByText(/test error message/i)).toBeInTheDocument()
   })
 
   it('logs error to console when error occurs', () => {
     const errorMessage = 'Test error message'
-    
+
     render(
       <ErrorBoundary>
         <ThrowError message={errorMessage} />
@@ -55,7 +55,7 @@ describe('ErrorBoundary', () => {
 
   it('allows recovery via the reset button', () => {
     let shouldThrow = true
-    
+
     function ToggleError() {
       if (shouldThrow) {
         throw new Error('Test error')

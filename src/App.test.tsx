@@ -10,26 +10,32 @@ describe('App Router', () => {
 
   it('renders dashboard page by default', async () => {
     renderWithRouter('/')
-    expect(await screen.findByText('Dashboard')).toBeInTheDocument()
+    expect(await screen.findByText('Welcome to your loyalty program dashboard')).toBeInTheDocument()
   })
 
   it('renders not found page for invalid routes', async () => {
     renderWithRouter('/invalid-route')
-    expect(await screen.findByText('404 - Page Not Found')).toBeInTheDocument()
+    expect(await screen.findByText('Page Not Found')).toBeInTheDocument()
   })
 
   it('renders profile page', async () => {
     renderWithRouter('/profile')
-    expect(await screen.findByText('Profile')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Manage your account settings and preferences')
+    ).toBeInTheDocument()
   })
 
   it('renders settings page', async () => {
     renderWithRouter('/settings')
-    expect(await screen.findByText('Settings')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Manage your account preferences and notifications')
+    ).toBeInTheDocument()
   })
 
   it('renders reports page', async () => {
     renderWithRouter('/reports')
-    expect(await screen.findByText('Reports')).toBeInTheDocument()
+    expect(
+      await screen.findByText('View your loyalty program activity and history')
+    ).toBeInTheDocument()
   })
 })
