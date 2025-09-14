@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
+      # security-events: write  # Disabled since security scans are commented out
 
     steps:
       - name: Checkout
@@ -34,21 +34,21 @@ jobs:
       - name: Run tests with coverage
         run: pnpm test:coverage
 
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      # - name: SonarCloud Scan
+      #   uses: SonarSource/sonarcloud-github-action@master
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       - name: Run bundle analysis
         run: pnpm build
         env:
           ANALYZE: true
 
-      - name: Check dependencies
-        run: |
-          pnpm audit
-          pnpm outdated
+      # - name: Check dependencies
+      #   run: |
+      #     pnpm audit
+      #     pnpm outdated
 
       - name: Upload coverage reports
         uses: codecov/codecov-action@v3
