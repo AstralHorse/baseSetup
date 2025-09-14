@@ -1,5 +1,4 @@
-import { RouterProvider } from 'react-router'
-import { createMemoryRouter, type RouteObject } from '@remix-run/router'
+import { RouterProvider, createMemoryRouter, type RouteObject } from 'react-router'
 import { render } from '@testing-library/react'
 
 export function renderWithRouter(routes: RouteObject[], initialEntry = '/') {

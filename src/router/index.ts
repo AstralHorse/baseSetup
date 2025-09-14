@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router'
-import { createMemoryRouter, type RouteObject } from '@remix-run/router'
+import { createMemoryRouter, type RouteObject } from 'react-router'
 
 export const routes: RouteObject[] = [
   {
@@ -48,6 +48,5 @@ export const routes: RouteObject[] = [
   },
 ]
 
-export const router = typeof window === 'undefined' 
-  ? createMemoryRouter(routes)
-  : createBrowserRouter(routes)
+export const router =
+  typeof window === 'undefined' ? createMemoryRouter(routes) : createBrowserRouter(routes)
