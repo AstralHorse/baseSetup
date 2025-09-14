@@ -1,7 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { RouterProvider } from 'react-router'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
+import { router } from '@/router'
 import './index.css'
-import App from './App.tsx'
 
 const rootElement = document.getElementById('root')
 
@@ -13,6 +15,8 @@ const root = createRoot(rootElement)
 
 root.render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <RouterProvider router={router} />
+    </ErrorBoundary>
   </StrictMode>
 )
