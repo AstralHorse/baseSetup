@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { router } from '@/router'
-import './index.css'
+import './styles/index.css'
 
 const rootElement = document.getElementById('root')
 
