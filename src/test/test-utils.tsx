@@ -1,13 +1,14 @@
-import { RouterProvider, createMemoryRouter, type RouteObject } from 'react-router'
+import { RouterProvider } from 'react-router'
+import { createMemoryRouter, type RouteObject } from '@remix-run/router'
 import { render } from '@testing-library/react'
 
-export function createTestRouter(routes: RouteObject[], initialEntry = '/') {
-  return createMemoryRouter(routes, {
-    initialEntries: [initialEntry],
-  })
-}
-
 export function renderWithRouter(routes: RouteObject[], initialEntry = '/') {
-  const router = createTestRouter(routes, initialEntry)
-  return render(<RouterProvider router={router} />)
+  const router = createMemoryRouter(routes, {
+    initialEntries: [initialEntry],
+    hydrationData: {},
+  })
+  return {
+    ...render(<RouterProvider router={router} />),
+    router,
+  }
 }

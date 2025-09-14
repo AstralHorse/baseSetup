@@ -1,7 +1,17 @@
 import '@testing-library/jest-dom'
-import { expect, afterEach, beforeAll, vi } from 'vitest'
+import { expect, afterEach, beforeAll, beforeEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import * as matchers from '@testing-library/jest-dom/matchers'
+
+// Mock window.fetch
+beforeAll(() => {
+  vi.stubGlobal('fetch', vi.fn())
+})
+
+// Reset fetch mock between tests
+beforeEach(() => {
+  vi.mocked(fetch).mockReset()
+})
 
 // Extend Vitest's expect method with testing-library methods
 expect.extend(matchers)
